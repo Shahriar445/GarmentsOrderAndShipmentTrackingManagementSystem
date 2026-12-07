@@ -1,0 +1,105 @@
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Dashboard";
+    var fullName = User.FindFirst("FullName")?.Value ?? User.Identity?.Name ?? "User";
+    var role = User.FindFirst(ClaimTypes.Role)?.Value ?? "User";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-semibold mb-1">Welcome back, @fullName</h4>
+        <p class="text-muted small mb-0">
+            @(role == "Buyer"
+                ? "Overview of your garment orders and shipment status."
+                : "Centralized overview of buyers, products, orders, and shipments.")
+        </p>
+    </div>
+    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold">
+        <i class="bi bi-shield-check me-1"></i>@role
+    </span>
+</div>
+
+<div class="row g-3">
+    @if (role != "Buyer")
+    {
+        <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card p-3 h-100 d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-muted small fw-medium">Active Buyers</div>
+                    <div class="fs-3 fw-bold mt-1">@(ViewBag.TotalBuyers ?? 0)</div>
+                </div>
+                <span class="kpi-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-buildings"></i></span>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card p-3 h-100 d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-muted small fw-medium">Active Products</div>
+                    <div class="fs-3 fw-bold mt-1">@(ViewBag.TotalProducts ?? 0)</div>
+                </div>
+                <span class="kpi-icon bg-info bg-opacity-10 text-info"><i class="bi bi-tags"></i></span>
+            </div>
+        </div>
+    }
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card p-3 h-100 d-flex align-items-center justify-content-between">
+            <div>
+                <div class="text-muted small fw-medium">Total Orders</div>
+                <div class="fs-3 fw-bold mt-1">@(ViewBag.TotalOrders ?? 0)</div>
+            </div>
+            <span class="kpi-icon bg-dark bg-opacity-10 text-dark"><i class="bi bi-receipt"></i></span>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card p-3 h-100 d-flex align-items-center justify-content-between">
+            <div>
+                <div class="text-muted small fw-medium">Pending Orders</div>
+                <div class="fs-3 fw-bold mt-1">@(ViewBag.PendingOrders ?? 0)</div>
+            </div>
+            <span class="kpi-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-hourglass-split"></i></span>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card p-3 h-100 d-flex align-items-center justify-content-between">
+            <div>
+                <div class="text-muted small fw-medium">In Production</div>
+                <div class="fs-3 fw-bold mt-1">@(ViewBag.InProductionOrders ?? 0)</div>
+            </div>
+            <span class="kpi-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-gear-wide-connected"></i></span>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card p-3 h-100 d-flex align-items-center justify-content-between">
+            <div>
+                <div class="text-muted small fw-medium">Ready for Shipment</div>
+                <div class="fs-3 fw-bold mt-1">@(ViewBag.ReadyForShipmentOrders ?? 0)</div>
+            </div>
+            <span class="kpi-icon bg-success bg-opacity-10 text-success"><i class="bi bi-box2-check"></i></span>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card p-3 h-100 d-flex align-items-center justify-content-between">
+            <div>
+                <div class="text-muted small fw-medium">Total Shipments</div>
+                <div class="fs-3 fw-bold mt-1">@(ViewBag.TotalShipments ?? 0)</div>
+            </div>
+            <span class="kpi-icon bg-secondary bg-opacity-10 text-secondary"><i class="bi bi-truck"></i></span>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card p-3 h-100 d-flex align-items-center justify-content-between">
+            <div>
+                <div class="text-muted small fw-medium">Delivered Shipments</div>
+                <div class="fs-3 fw-bold mt-1">@(ViewBag.DeliveredShipments ?? 0)</div>
+            </div>
+            <span class="kpi-icon bg-success bg-opacity-10 text-success"><i class="bi bi-check2-circle"></i></span>
+        </div>
+    </div>
+</div>

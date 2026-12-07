@@ -1,0 +1,71 @@
+@model GarmentsOrderAndShipmentTrackingManagementSystem.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<div class="row justify-content-center align-items-center py-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header bg-dark text-white text-center py-3 rounded-top-3">
+                <h4 class="mb-1 fw-semibold">Garments Tracking System</h4>
+                <small class="text-light opacity-75">Sign in to manage or track orders</small>
+            </div>
+            <div class="card-body p-4">
+                @if (TempData["SuccessMessage"] is string successMsg)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @successMsg
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="UserNameOrEmail" class="form-label fw-medium"></label>
+                        <input asp-for="UserNameOrEmail" class="form-control" placeholder="Enter username or email" autocomplete="username" />
+                        <span asp-validation-for="UserNameOrEmail" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label fw-medium"></label>
+                        <div class="input-group">
+                            <input asp-for="Password" class="form-control" id="loginPassword" placeholder="Enter password" autocomplete="current-password" />
+                            <button class="btn btn-outline-secondary" type="button" id="toggleLoginPassword">Show</button>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label small"></label>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary fw-medium py-2">Sign In</button>
+                    </div>
+                </form>
+
+                <hr class="my-4" />
+                <p class="text-center text-muted small mb-0">
+                    New buyer?
+                    <a asp-action="Register" class="fw-semibold text-decoration-none">Create a Buyer Account</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('toggleLoginPassword')?.addEventListener('click', function () {
+            const input = document.getElementById('loginPassword');
+            if (!input) return;
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            this.textContent = isPassword ? 'Hide' : 'Show';
+        });
+    </script>
+}
